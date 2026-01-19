@@ -1,0 +1,9 @@
+{
+  "name": "LEEPLAY Ultimate Edition",
+  "description": "A high-performance music playlist management system with AI-powered search and security-hardened controls.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}

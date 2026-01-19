@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEEPLAY Ultimate Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #fafafa; overflow-x: hidden; }
+        .glass { background: rgba(24, 24, 27, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(63, 63, 70, 0.3); }
+        
+        /* 카드 호버 애니메이션 고도화 */
+        .card-hover { transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1); will-change: transform, box-shadow; }
+        .card-hover:hover { 
+            transform: translateY(-12px) scale(1.02); 
+            box-shadow: 0 40px 80px -20px rgba(79, 70, 229, 0.3);
+            border-color: rgba(79, 70, 229, 0.4);
+        }
+        
+        /* 이미지 빛 번짐 효과 (Shine Effect) */
+        .shine-container { position: relative; overflow: hidden; }
+        .shine-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 20%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(30deg);
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            pointer-events: none;
+        }
+        .card-hover:hover .shine-container::after {
+            left: 120%;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #09090b; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
+        .sortable-ghost { opacity: 0.3; background: #4f46e5 !important; }
+        .sortable-drag { cursor: grabbing; }
+        
+        .track-row { transition: background-color 0.2s ease, transform 0.1s ease; }
+        .track-row:nth-child(even) { background-color: rgba(255, 255, 255, 0.02); }
+        .track-row:hover { background-color: rgba(79, 70, 229, 0.08) !important; }
+        .track-row:active { transform: scale(0.998); }
+        .playing-row { background-color: rgba(79, 70, 229, 0.12) !important; border-left: 4px solid #4f46e5; }
+        
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow { animation: spin-slow 8s linear infinite; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3"
+  }
+}
+</script>
+</head>
+<body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
